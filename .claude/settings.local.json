@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\src\\\\context\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\src\\\\components\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\public\\\\flags\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\public\\\\accommodation\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\src\\\\pages\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\public\\\\gallery\")"
+    ]
+  }
+}
