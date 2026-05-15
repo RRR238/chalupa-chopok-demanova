@@ -1,31 +1,30 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import Lightbox from '../components/Lightbox'
 import './GalleryPage.css'
 
 const images = Array.from({ length: 19 }, (_, i) => `/gallery/${i + 1}.png`)
 
+const COLS = 3
+const totalRows = Math.ceil(images.length / COLS)
+const ROW_DELAY = 500 // ms minimum between row unlocks
+
+const getRowSize = (row: number) =>
+  row === totalRows - 1 ? images.length - row * COLS : COLS
+
 export default function GalleryPage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
+  const [ready, setReady] = useState(false)
+  const [unlockedRows, setUnlockedRows] = useState(1)
+  const rowProgress = useRef<number[]>(Array(totalRows).fill(0))
+  const rowTimers = useRef<ReturnType<typeof setTimeout>[]>([])
 
+  // reset state on every mount so re-navigation replays the waterfall
   useEffect(() => {
-    const items = gridRef.current?.querySelectorAll('.gallery-item')
-    if (!items) return
-
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('gallery-item--visible')
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.1 }
-    )
-
-    items.forEach(item => observer.observe(item))
-    return () => observer.disconnect()
+    rowProgress.current = Array(totalRows).fill(0)
+    rowTimers.current.forEach(clearTimeout)
+    rowTimers.current = []
+    setReady(false)
+    setUnlockedRows(1)
   }, [])
 
   const handlePrev = () =>
@@ -34,23 +33,52 @@ export default function GalleryPage() {
   const handleNext = () =>
     setLightboxIndex(i => (i! + 1) % images.length)
 
+  const unlockNext = (rowIndex: number) => {
+    const t = setTimeout(() => {
+      if (rowIndex === 0) setReady(true)
+      setUnlockedRows(prev => Math.min(prev + 1, totalRows))
+    }, ROW_DELAY)
+    rowTimers.current.push(t)
+  }
+
+  const handleLoad = (e: React.SyntheticEvent<HTMLImageElement>, rowIndex: number) => {
+    e.currentTarget.closest('.gallery-item')?.classList.add('gallery-item--visible')
+
+    rowProgress.current[rowIndex]++
+    if (rowProgress.current[rowIndex] >= getRowSize(rowIndex)) {
+      unlockNext(rowIndex)
+    }
+  }
+
   return (
     <div className="gallery-page">
-      <div className="gallery-content">
-        <div className="gallery-grid" ref={gridRef}>
-          {images.map((src, i) => (
-            <div
-              key={src}
-              className="gallery-item"
-              style={{ transitionDelay: `${(i % 3) * 0.1}s` }}
-              onClick={() => setLightboxIndex(i)}
-            >
-              <img src={src} alt={`Gallery ${i + 1}`} loading="lazy" />
-              <div className="gallery-item-overlay">
-                <span className="gallery-zoom-icon">⊕</span>
+      {!ready && <div className="gallery-loader" />}
+
+      <div className={`gallery-content ${ready ? 'gallery-content--ready' : ''}`}>
+        <div className="gallery-grid">
+          {images.map((src, i) => {
+            const row = Math.floor(i / COLS)
+            const isUnlocked = row < unlockedRows
+
+            return (
+              <div
+                key={src}
+                className="gallery-item"
+                onClick={() => setLightboxIndex(i)}
+              >
+                {isUnlocked && (
+                  <img
+                    src={src}
+                    alt={`Gallery ${i + 1}`}
+                    onLoad={e => handleLoad(e, row)}
+                  />
+                )}
+                <div className="gallery-item-overlay">
+                  <span className="gallery-zoom-icon">⊕</span>
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
 

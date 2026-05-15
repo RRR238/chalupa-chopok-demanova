@@ -1,3 +1,27 @@
+.hero-loader {
+  position: fixed;
+  inset: 0;
+  background: #1a1a2e;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-loader::after {
+  content: '';
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255,255,255,0.15);
+  border-top-color: #f59e0b;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 .hero {
   position: relative;
   width: 100%;
@@ -5,6 +29,12 @@
   min-height: 600px;
   overflow: hidden;
   background: #1a1a2e;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hero--ready {
+  opacity: 1;
 }
 
 /* Slides */

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import './Navbar.css'
 
@@ -15,18 +15,14 @@ export default function Navbar({ solid = false }: NavbarProps) {
   const { lang, t, toggleLanguage } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const location = useLocation()
-
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.85)
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const handleLinkClick = (to: string) => {
-    if (location.pathname === to) {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
+  const handleLinkClick = () => {
+    window.scrollTo(0, 0)
     setMenuOpen(false)
   }
 
@@ -61,7 +57,7 @@ export default function Navbar({ solid = false }: NavbarProps) {
                 key={link.to}
                 to={link.to}
                 className="nav-link"
-                onClick={() => handleLinkClick(link.to!)}
+                onClick={() => handleLinkClick()}
               >
                 {link.label}
               </Link>
@@ -92,7 +88,7 @@ export default function Navbar({ solid = false }: NavbarProps) {
               key={link.to}
               to={link.to}
               className="mobile-nav-link"
-              onClick={() => handleLinkClick(link.to!)}
+              onClick={() => handleLinkClick()}
             >
               {link.label}
             </Link>

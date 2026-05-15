@@ -7,23 +7,31 @@ export default function Description() {
   const sectionRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const items = sectionRef.current?.querySelectorAll('.desc-animate')
-    if (!items) return
+    const items = Array.from(sectionRef.current?.querySelectorAll('.desc-animate') ?? [])
+    if (!items.length) return
 
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('desc-animate--visible')
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.15 }
-    )
+    // reset first so re-navigation always restarts animation
+    items.forEach(item => item.classList.remove('desc-animate--visible'))
 
-    items.forEach(item => observer.observe(item))
-    return () => observer.disconnect()
+    // delay gives useLayoutEffect ScrollToTop time to settle before we check viewport
+    const setup = setTimeout(() => {
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('desc-animate--visible')
+              observer.unobserve(entry.target)
+            }
+          })
+        },
+        { threshold: 0.1 }
+      )
+      items.forEach(item => observer.observe(item))
+    }, 150)
+
+    return () => {
+      clearTimeout(setup)
+    }
   }, [t])
 
   return (

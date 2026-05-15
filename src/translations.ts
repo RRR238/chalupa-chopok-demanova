@@ -52,6 +52,7 @@ export const translations = {
       phone: 'Phone',
       email: 'Email',
       address: 'Address',
+      country: 'Slovakia',
     },
   },
   sk: {
@@ -105,6 +106,7 @@ export const translations = {
       phone: 'Telefón',
       email: 'Email',
       address: 'Adresa',
+      country: 'Slovensko',
     },
   },
 }

@@ -1,8 +1,10 @@
+import { useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import './Contact.css'
 
 export default function Contact() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
+  const { pathname } = useLocation()
 
   return (
     <section id="contact" className="contact">
@@ -29,7 +31,7 @@ export default function Contact() {
             <span className="contact-icon">📍</span>
             <div>
               <span className="contact-label">{t.contact.address}</span>
-              <span className="contact-value">Demänovská dolina 123<br />031 01 Liptovský Mikuláš<br />Slovakia</span>
+              <span className="contact-value">Demänovská dolina 123<br />031 01 Liptovský Mikuláš<br />{t.contact.country}</span>
             </div>
           </li>
         </ul>
@@ -37,8 +39,9 @@ export default function Contact() {
 
       <div className="contact-map">
         <iframe
+          key={pathname}
           title="Location map"
-          src="https://maps.google.com/maps?q=48.9315,19.5789&z=14&output=embed"
+          src={`https://maps.google.com/maps?q=48.9315,19.5789&z=14&output=embed&hl=${lang}`}
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
