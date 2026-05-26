@@ -182,8 +182,17 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+  .navbar-inner {
+    grid-template-columns: auto 1fr;
+  }
+
   .navbar-links {
     display: none;
+  }
+
+  .navbar-right {
+    grid-column: 2;
+    justify-content: flex-end;
   }
 
   .hamburger {
@@ -192,5 +201,14 @@
 
   .mobile-menu {
     display: flex;
+  }
+
+  .lang-btn {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .lang-flag {
+    width: 1rem;
   }
 }

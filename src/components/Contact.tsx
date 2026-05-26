@@ -3,7 +3,7 @@ import { useLanguage } from '../context/LanguageContext'
 import './Contact.css'
 
 export default function Contact() {
-  const { t, lang } = useLanguage()
+  const { t } = useLanguage()
   const { pathname } = useLocation()
 
   return (
@@ -17,21 +17,21 @@ export default function Contact() {
             <span className="contact-icon">📞</span>
             <div>
               <span className="contact-label">{t.contact.phone}</span>
-              <span className="contact-value">+421 900 000 000</span>
+              <span className="contact-value">+421 948 050 720</span>
             </div>
           </li>
           <li className="contact-item">
             <span className="contact-icon">✉️</span>
             <div>
               <span className="contact-label">{t.contact.email}</span>
-              <span className="contact-value">info@chalupachopok.sk</span>
+              <span className="contact-value">info@travelun.sk</span>
             </div>
           </li>
           <li className="contact-item">
             <span className="contact-icon">📍</span>
             <div>
               <span className="contact-label">{t.contact.address}</span>
-              <span className="contact-value">Demänovská dolina 123<br />031 01 Liptovský Mikuláš<br />{t.contact.country}</span>
+              <span className="contact-value">Mládeže 117 Demänová<br />031 01 Liptovský Mikuláš<br />{t.contact.country}</span>
             </div>
           </li>
         </ul>
@@ -41,10 +41,8 @@ export default function Contact() {
         <iframe
           key={pathname}
           title="Location map"
-          src={`https://maps.google.com/maps?q=48.9315,19.5789&z=14&output=embed&hl=${lang}`}
-          allowFullScreen
+          src="https://www.openstreetmap.org/export/embed.html?bbox=19.569%2C49.052%2C19.599%2C49.072&layer=mapnik&marker=49.06230528809496%2C19.58422742279974"
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
         />
       </div>
     </section>

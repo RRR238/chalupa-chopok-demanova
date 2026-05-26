@@ -1,5 +1,6 @@
 .gallery-page {
   min-height: 60vh;
+  padding-top: 72px;
 }
 
 .gallery-loader {

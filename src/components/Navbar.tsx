@@ -1,25 +1,29 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import './Navbar.css'
-
-type NavbarProps = {
-  solid?: boolean
-}
 
 function scrollToContact() {
   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
 }
 
-export default function Navbar({ solid = false }: NavbarProps) {
+export default function Navbar() {
   const { lang, t, toggleLanguage } = useLanguage()
+  const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.85)
+    if (pathname === '/gallery') {
+      setScrolled(true)
+      return
+    }
+    const threshold = pathname === '/' ? window.innerHeight * 0.85 : window.innerHeight * 0.38
+    setScrolled(window.scrollY > threshold)
+    const handleScroll = () => setScrolled(window.scrollY > threshold)
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [pathname])
 
   const handleLinkClick = () => {
     window.scrollTo(0, 0)
@@ -33,10 +37,8 @@ export default function Navbar({ solid = false }: NavbarProps) {
     { label: t.nav.contact, to: null },
   ]
 
-  const isActive = solid || scrolled
-
   return (
-    <nav className={`navbar ${isActive ? 'navbar--solid' : ''}`}>
+    <nav className={`navbar ${scrolled ? 'navbar--solid' : ''}`}>
       <div className="navbar-inner">
         <div className="navbar-left">
           <button

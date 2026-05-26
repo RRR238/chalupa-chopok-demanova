@@ -1,3 +1,28 @@
+.accom {
+  background: #fafafa;
+}
+
+/* Banner loader */
+.accom-loader {
+  position: fixed;
+  inset: 0;
+  background: #1a1a2e;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.accom-loader::after {
+  content: '';
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255,255,255,0.15);
+  border-top-color: #f59e0b;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
 /* Banner */
 .accom-banner {
   position: relative;
@@ -30,68 +55,103 @@
   margin: 0;
 }
 
-/* Content */
 .accom-content {
-  max-width: 1100px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 4rem 2rem;
+  padding: 6rem 2rem 5rem;
+}
+
+/* Title */
+.accom-title {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: #1a1a2e;
+  line-height: 1.2;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.accom-divider {
+  width: 60px;
+  height: 3px;
+  background: #f59e0b;
+  border-radius: 2px;
+  margin: 0 auto 2rem;
 }
 
 .accom-intro {
-  font-size: 1.25rem;
-  line-height: 1.8;
+  font-size: 1.5rem;
+  line-height: 1.85;
   color: #4b5563;
+  margin: 0 0 4rem;
   text-align: center;
-  max-width: 780px;
-  margin: 0 auto 3.5rem;
 }
 
-.accom-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-}
-
-.accom-block-heading {
-  font-size: 1.6rem;
+/* Section headings */
+.accom-section-heading {
+  font-size: clamp(2rem, 3.5vw, 3rem);
   font-weight: 700;
   color: #1a1a2e;
-  margin: 0 0 1.5rem;
-  padding-bottom: 0.75rem;
+  margin: 0 0 2rem;
+  padding-bottom: 0.6rem;
   border-bottom: 3px solid #f59e0b;
   display: inline-block;
 }
 
-/* Room list */
-.accom-room-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+/* Rooms */
+.accom-rooms {
+  margin-bottom: 4rem;
 }
 
-.accom-room-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.9rem 1rem;
-  background: #f8f8f8;
-  border-radius: 8px;
-  border-left: 3px solid #f59e0b;
+.accom-room {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid #e5e7eb;
 }
+
+.accom-room:last-child {
+  border-bottom: none;
+}
+
+.accom-room:nth-child(even) {
+  grid-template-columns: 3fr 1fr;
+}
+
+.accom-room:nth-child(even) .accom-room-text { order: 2; }
+.accom-room:nth-child(even) .accom-room-photo { order: 1; }
+
 
 .accom-room-name {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.7rem;
+  font-weight: 700;
   color: #1a1a2e;
+  margin: 0 0 0.6rem;
 }
 
 .accom-room-desc {
-  font-size: 0.9rem;
-  color: #6b7280;
+  font-size: 1.5rem;
+  line-height: 1.85;
+  color: #4b5563;
+  margin: 0;
+}
+
+.accom-room-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  background-color: #e5e7eb;
 }
 
 /* Amenities */
+.accom-amenities-section {
+  margin-bottom: 4rem;
+}
+
 .accom-amenity-list {
   list-style: none;
   display: grid;
@@ -104,7 +164,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1rem;
+  font-size: 1.3rem;
   color: #374151;
 }
 
@@ -127,7 +187,7 @@
 }
 
 .accom-capacity-label {
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -135,23 +195,148 @@
 }
 
 .accom-capacity-value {
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   font-weight: 600;
   color: #fff;
 }
 
+/* Price list */
+.accom-prices {
+  padding-top: 3rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.accom-price-note {
+  font-size: 1.2rem;
+  color: #6b7280;
+  margin: 0.5rem 0 2rem;
+}
+
+.accom-price-cards {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.accom-price-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: #f8f8f8;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  flex: 1;
+  min-width: 260px;
+}
+
+.accom-price-card-img {
+  width: 140px;
+  min-height: 120px;
+  flex-shrink: 0;
+  background-image: url('/accommodation/banner.jpg');
+  background-size: cover;
+  background-position: center;
+  background-color: #2d3748;
+  align-self: stretch;
+}
+
+.accom-price-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1.25rem 1.25rem 0;
+}
+
+.accom-price-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.accom-price-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f59e0b;
+}
+
+.accom-price-subnote {
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+/* Scroll animations */
+.accom-animate {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.accom-animate--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
-  .accom-grid {
+  .accom-content {
+    padding: 5rem 1.25rem 3rem;
+  }
+
+  .accom-title {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+  }
+
+  .accom-intro {
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+
+  .accom-room,
+  .accom-room:nth-child(even) {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 1.25rem;
+  }
+
+  .accom-room:nth-child(even) .accom-room-text { order: 1; }
+  .accom-room:nth-child(even) .accom-room-photo { order: 2; }
+
+
+  .accom-room-desc {
+    font-size: 1rem;
+    line-height: 1.75;
   }
 
   .accom-amenity-list {
     grid-template-columns: 1fr;
   }
 
-  .accom-content {
-    padding: 3rem 1.25rem;
+  .accom-amenity-item {
+    font-size: 1rem;
+  }
+
+  .accom-capacity-label {
+    font-size: 0.85rem;
+  }
+
+  .accom-capacity-value {
+    font-size: 1.1rem;
+  }
+
+  .accom-price-note {
+    font-size: 1rem;
+  }
+
+  .accom-price-name {
+    font-size: 1.1rem;
+  }
+
+  .accom-price-value {
+    font-size: 1.6rem;
+  }
+
+  .accom-price-subnote {
+    font-size: 0.85rem;
   }
 }

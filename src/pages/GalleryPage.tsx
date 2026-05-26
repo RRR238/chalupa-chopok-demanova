@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import Lightbox from '../components/Lightbox'
 import './GalleryPage.css'
 
-const images = Array.from({ length: 19 }, (_, i) => `/gallery/${i + 1}.png`)
+const images = Array.from({ length: 19 }, (_, i) => `/gallery/${i + 1}.jpg`)
 
 const COLS = 3
 const totalRows = Math.ceil(images.length / COLS)
@@ -42,7 +42,12 @@ export default function GalleryPage() {
   }
 
   const handleLoad = (e: React.SyntheticEvent<HTMLImageElement>, rowIndex: number) => {
-    e.currentTarget.closest('.gallery-item')?.classList.add('gallery-item--visible')
+    const item = e.currentTarget.closest('.gallery-item')
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        item?.classList.add('gallery-item--visible')
+      })
+    })
 
     rowProgress.current[rowIndex]++
     if (rowProgress.current[rowIndex] >= getRowSize(rowIndex)) {

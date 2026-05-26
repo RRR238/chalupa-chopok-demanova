@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { LanguageProvider } from './context/LanguageContext'
 import Navbar from './components/Navbar'
 import Contact from './components/Contact'
@@ -9,14 +9,11 @@ import GalleryPage from './pages/GalleryPage'
 import './App.css'
 
 function AppContent() {
-  const location = useLocation()
-  const isHome = location.pathname === '/'
-
   return (
     <>
       <ScrollToTop />
-      <Navbar solid={!isHome} />
-      <div className={isHome ? '' : 'page-content'}>
+      <Navbar />
+      <div>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/accommodation" element={<AccommodationPage />} />

@@ -10,29 +10,23 @@ export default function Description() {
     const items = Array.from(sectionRef.current?.querySelectorAll('.desc-animate') ?? [])
     if (!items.length) return
 
-    // reset first so re-navigation always restarts animation
     items.forEach(item => item.classList.remove('desc-animate--visible'))
 
-    // delay gives useLayoutEffect ScrollToTop time to settle before we check viewport
-    const setup = setTimeout(() => {
-      const observer = new IntersectionObserver(
-        entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('desc-animate--visible')
-              observer.unobserve(entry.target)
-            }
-          })
-        },
-        { threshold: 0.1 }
-      )
-      items.forEach(item => observer.observe(item))
-    }, 150)
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('desc-animate--visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.1 }
+    )
+    items.forEach(item => observer.observe(item))
 
-    return () => {
-      clearTimeout(setup)
-    }
-  }, [t])
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <section id="description" className="description">
