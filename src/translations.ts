@@ -62,6 +62,17 @@ export const translations = {
       address: 'Address',
       country: 'Slovakia',
     },
+    contactForm: {
+      heading: 'Contact Us',
+      fullName: 'First and Last Name',
+      phone: 'Phone',
+      email: 'Email',
+      checkIn: 'Check-in',
+      checkOut: 'Check-out',
+      guests: 'Guests',
+      message: 'Your Message',
+      submit: 'Send Message',
+    },
   },
   sk: {
     nav: {
@@ -123,6 +134,17 @@ export const translations = {
       email: 'Email',
       address: 'Adresa',
       country: 'Slovensko',
+    },
+    contactForm: {
+      heading: 'Kontaktujte nás',
+      fullName: 'Meno a Priezvisko',
+      phone: 'Telefón',
+      email: 'Email',
+      checkIn: 'Termín od',
+      checkOut: 'Termín do',
+      guests: 'Počet hostí',
+      message: 'Vaša správa',
+      submit: 'Odoslať správu',
     },
   },
 }

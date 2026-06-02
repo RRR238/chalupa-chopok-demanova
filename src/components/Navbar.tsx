@@ -3,11 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import './Navbar.css'
 
-function scrollToContact() {
-  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-}
 
-export default function Navbar() {
+export default function Navbar({ onOpenContact }: { onOpenContact: () => void }) {
   const { lang, t, toggleLanguage } = useLanguage()
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -55,16 +52,11 @@ export default function Navbar() {
         <div className="navbar-links">
           {navLinks.map(link =>
             link.to ? (
-              <Link
-                key={link.to}
-                to={link.to}
-                className="nav-link"
-                onClick={() => handleLinkClick()}
-              >
+              <Link key={link.to} to={link.to} className="nav-link" onClick={handleLinkClick}>
                 {link.label}
               </Link>
             ) : (
-              <button key={link.label} className="nav-link nav-link-btn" onClick={scrollToContact}>
+              <button key={link.label} className="nav-link nav-link-btn" onClick={() => { onOpenContact(); setMenuOpen(false) }}>
                 {link.label}
               </button>
             )
@@ -86,20 +78,11 @@ export default function Navbar() {
       <div className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`}>
         {navLinks.map(link =>
           link.to ? (
-            <Link
-              key={link.to}
-              to={link.to}
-              className="mobile-nav-link"
-              onClick={() => handleLinkClick()}
-            >
+            <Link key={link.to} to={link.to} className="mobile-nav-link" onClick={handleLinkClick}>
               {link.label}
             </Link>
           ) : (
-            <button
-              key={link.label}
-              className="mobile-nav-link mobile-nav-btn"
-              onClick={() => { scrollToContact(); setMenuOpen(false) }}
-            >
+            <button key={link.label} className="mobile-nav-link mobile-nav-btn" onClick={() => { onOpenContact(); setMenuOpen(false) }}>
               {link.label}
             </button>
           )

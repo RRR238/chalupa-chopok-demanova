@@ -8,7 +8,8 @@
       "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\public\\\\flags\")",
       "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\public\\\\accommodation\")",
       "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\src\\\\pages\")",
-      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\public\\\\gallery\")"
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\public\\\\gallery\")",
+      "Bash(npx tsc *)"
     ]
   }
 }

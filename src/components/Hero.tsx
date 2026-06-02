@@ -13,14 +13,24 @@ export default function Hero() {
   const [current, setCurrent] = useState(0)
   const [ready, setReady] = useState(false)
   const [swipePhase, setSwipePhase] = useState<'idle' | 'dragging' | 'snapping'>('idle')
-  const [dragOffset, setDragOffset] = useState(0)
   const [suppressFade, setSuppressFade] = useState(false)
   const touchStartX = useRef<number | null>(null)
+  const touchStartY = useRef<number | null>(null)
+  const verticalLocked = useRef(false)
+  const dragActivated = useRef(false)
+  const dragOffsetRef = useRef(0)
+  const slideRefs = useRef(new Map<string, HTMLDivElement>())
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const swipePhaseRef = useRef(swipePhase)
-  swipePhaseRef.current = swipePhase
+  const prevIdxRef = useRef(0)
+  const currentRef = useRef(0)
+  const nextIdxRef = useRef(1)
 
-  // Re-enable fade transitions one frame after switching back from swipe mode
+  const updateSwipePhase = (p: 'idle' | 'dragging' | 'snapping') => {
+    swipePhaseRef.current = p
+    setSwipePhase(p)
+  }
+
   useEffect(() => {
     if (!suppressFade) return
     const id = requestAnimationFrame(() => setSuppressFade(false))
@@ -48,49 +58,110 @@ export default function Hero() {
     return () => { if (timerRef.current) clearTimeout(timerRef.current) }
   }, [ready, current])
 
+  // Keep index refs in sync so event handlers always have current values
+  const prevIdx = (current + N - 1) % N
+  const nextIdx = (current + 1) % N
+  prevIdxRef.current = prevIdx
+  currentRef.current = current
+  nextIdxRef.current = nextIdx
+
+  const setSlideTransforms = (pct: number, withTransition: boolean) => {
+    const tr = withTransition ? 'transform 0.38s ease-out' : 'none'
+    const apply = (src: string, base: number) => {
+      const el = slideRefs.current.get(src)
+      if (!el) return
+      el.style.transform = `translate3d(${base + pct}%, 0, 0)`
+      el.style.transition = tr
+    }
+    apply(IMAGES[prevIdxRef.current], -100)
+    apply(IMAGES[currentRef.current], 0)
+    apply(IMAGES[nextIdxRef.current], 100)
+  }
+
   const prev = () => setCurrent(c => (c + N - 1) % N)
   const next = () => setCurrent(c => (c + 1) % N)
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    if (swipePhase !== 'idle') return
+    if (swipePhaseRef.current !== 'idle') return
     touchStartX.current = e.touches[0].clientX
-    setSwipePhase('dragging')
+    touchStartY.current = e.touches[0].clientY
+    dragActivated.current = false
+    verticalLocked.current = false
     if (timerRef.current) clearTimeout(timerRef.current)
   }
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    if (swipePhase !== 'dragging' || touchStartX.current === null) return
-    setDragOffset((e.touches[0].clientX - touchStartX.current) / window.innerWidth * 100)
+    if (touchStartX.current === null || verticalLocked.current) return
+    const dx = e.touches[0].clientX - touchStartX.current
+    const dy = e.touches[0].clientY - (touchStartY.current ?? 0)
+    if (!dragActivated.current) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return
+      if (Math.abs(dy) > Math.abs(dx)) {
+        verticalLocked.current = true
+        touchStartX.current = null
+        scheduleNext()
+        return
+      }
+      if (Math.abs(dx) < 18) return
+      dragActivated.current = true
+      dragOffsetRef.current = 0
+      updateSwipePhase('dragging') // one React render to mount slides
+      return
+    }
+    // Direct DOM update — no React re-render
+    const pct = Math.max(-100, Math.min(100, dx / window.innerWidth * 100))
+    dragOffsetRef.current = pct
+    setSlideTransforms(pct, false)
   }
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (swipePhase !== 'dragging' || touchStartX.current === null) return
+    if (touchStartX.current === null) return
+    if (!dragActivated.current) {
+      touchStartX.current = null
+      scheduleNext()
+      return
+    }
     const dx = e.changedTouches[0].clientX - touchStartX.current
     touchStartX.current = null
-    setSwipePhase('snapping')
 
     if (Math.abs(dx) > 50) {
       const goNext = dx < 0
-      setDragOffset(goNext ? -100 : 100)
+      const snapTarget = goNext ? -100 : 100
+      dragOffsetRef.current = snapTarget
+      updateSwipePhase('snapping') // React render reads dragOffsetRef → CSS transition animates from drag pos
       setTimeout(() => {
         setSuppressFade(true)
+        dragOffsetRef.current = 0
         setCurrent(c => goNext ? (c + 1) % N : (c + N - 1) % N)
-        setDragOffset(0)
-        setSwipePhase('idle')
+        updateSwipePhase('idle')
       }, 380)
     } else {
-      setDragOffset(0)
+      const currentPct = dragOffsetRef.current
+      dragOffsetRef.current = 0
+      // React would skip the transform DOM update (vdom sees basePct+0 → basePct+0, no diff).
+      // Animate directly: pin current drag position, force reflow, then animate to rest.
+      setSlideTransforms(currentPct, false)
+      slideRefs.current.get(IMAGES[currentRef.current])?.getBoundingClientRect()
+      setSlideTransforms(0, true)
       setTimeout(() => {
         setSuppressFade(true)
-        setSwipePhase('idle')
+        updateSwipePhase('idle')
         scheduleNext()
       }, 380)
     }
   }
 
+  const handleTouchCancel = () => {
+    touchStartX.current = null
+    dragActivated.current = false
+    verticalLocked.current = false
+    dragOffsetRef.current = 0
+    setSuppressFade(true)
+    updateSwipePhase('idle')
+    scheduleNext()
+  }
+
   const isSwipeActive = swipePhase !== 'idle'
-  const prevIdx = (current + N - 1) % N
-  const nextIdx = (current + 1) % N
 
   return (
     <>
@@ -102,6 +173,7 @@ export default function Hero() {
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchCancel}
       >
         <div className="hero-slides">
           {IMAGES.map((src, i) => {
@@ -115,10 +187,11 @@ export default function Hero() {
               return (
                 <div
                   key={src}
+                  ref={el => { if (el) slideRefs.current.set(src, el); else slideRefs.current.delete(src) }}
                   className="hero-slide"
                   style={{
                     backgroundImage: `url(${src})`,
-                    transform: `translateX(${basePct + dragOffset}%)`,
+                    transform: `translate3d(${basePct + dragOffsetRef.current}%, 0, 0)`,
                     transition: swipePhase === 'snapping' ? 'transform 0.38s ease-out' : 'none',
                     opacity: 1,
                   }}

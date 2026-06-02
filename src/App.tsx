@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { LanguageProvider } from './context/LanguageContext'
 import Navbar from './components/Navbar'
 import Contact from './components/Contact'
+import ContactModal from './components/ContactModal'
 import ScrollToTop from './components/ScrollToTop'
 import HomePage from './pages/HomePage'
 import AccommodationPage from './pages/AccommodationPage'
@@ -9,10 +11,12 @@ import GalleryPage from './pages/GalleryPage'
 import './App.css'
 
 function AppContent() {
+  const [contactOpen, setContactOpen] = useState(false)
+
   return (
     <>
       <ScrollToTop />
-      <Navbar />
+      <Navbar onOpenContact={() => setContactOpen(true)} />
       <div>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -21,6 +25,7 @@ function AppContent() {
         </Routes>
         <Contact />
       </div>
+      {contactOpen && <ContactModal onClose={() => setContactOpen(false)} />}
     </>
   )
 }

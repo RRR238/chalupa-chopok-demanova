@@ -1,0 +1,129 @@
+.contact-page {
+  min-height: 100vh;
+  background: #f2f1ed;
+  padding: 110px 2rem 80px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.contact-form-wrap {
+  width: 100%;
+  max-width: 1200px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 48px rgba(0, 0, 0, 0.1);
+  padding: 4.5rem 5.5rem;
+}
+
+.contact-form-heading {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800;
+  color: #1a1a2e;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+
+.contact-form-divider {
+  width: 56px;
+  height: 3px;
+  background: #f59e0b;
+  margin: 0 0 2.5rem;
+}
+
+.form-row {
+  margin-bottom: 1.8rem;
+}
+
+.form-row--2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.form-row--3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.6fr;
+  gap: 1.4rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+
+.form-field input,
+.form-field textarea {
+  padding: 0.95rem 1.2rem;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 1.15rem;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #fafafa;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: #f59e0b;
+  background: #fff;
+}
+
+.form-field input[type='date'] {
+  cursor: pointer;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+.form-submit {
+  width: 100%;
+  padding: 1.1rem;
+  margin-top: 0.5rem;
+  background: #1a1a2e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.form-submit:hover {
+  background: #f59e0b;
+  color: #1a1a2e;
+}
+
+@media (max-width: 640px) {
+  .contact-page {
+    padding: 90px 1rem 60px;
+  }
+
+  .contact-form-wrap {
+    padding: 2rem 1.5rem;
+  }
+
+  .form-row--2,
+  .form-row--3 {
+    grid-template-columns: 1fr;
+  }
+}
