@@ -102,14 +102,28 @@ export default function ContactModal({ onClose }: Props) {
     }))
   }
 
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+
   const handleTextareaFocus = () => {
     setTimeout(() => {
       if (textareaRef.current) scrollFieldIntoView(textareaRef.current)
     }, 350)
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setStatus('sending')
+    try {
+      const res = await fetch('/send-mail.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const data = await res.json()
+      setStatus(data.ok ? 'success' : 'error')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -120,50 +134,64 @@ export default function ContactModal({ onClose }: Props) {
         <h2 className="cmodal-heading">{f.heading}</h2>
         <div className="cmodal-divider" />
 
-        <form className="cmodal-form" onSubmit={handleSubmit} noValidate>
-
-          <div className="form-row">
-            <div className="form-field">
-              <label>{f.fullName}</label>
-              <input type="text" name="fullName" value={form.fullName} onChange={handleChange} />
-            </div>
+        {status === 'success' ? (
+          <div className="cmodal-success">
+            <div className="cmodal-success-icon">✓</div>
+            <h3>{f.successTitle}</h3>
+            <p>{f.successText}</p>
           </div>
+        ) : (
+          <form className="cmodal-form" onSubmit={handleSubmit} noValidate>
 
-          <div className="form-row form-row--2">
-            <div className="form-field">
-              <label>{f.phone}</label>
-              <input type="tel" name="phone" value={form.phone} onChange={handleChange} />
+            <div className="form-row">
+              <div className="form-field">
+                <label>{f.fullName}</label>
+                <input type="text" name="fullName" value={form.fullName} onChange={handleChange} required />
+              </div>
             </div>
-            <div className="form-field">
-              <label>{f.email}</label>
-              <input type="email" name="email" value={form.email} onChange={handleChange} />
-            </div>
-          </div>
 
-          <div className="form-row form-row--3">
-            <div className="form-field">
-              <label>{f.checkIn}</label>
-              <input type="date" name="checkIn" value={form.checkIn} onChange={handleChange} />
+            <div className="form-row form-row--2">
+              <div className="form-field">
+                <label>{f.phone}</label>
+                <input type="tel" name="phone" value={form.phone} onChange={handleChange} />
+              </div>
+              <div className="form-field">
+                <label>{f.email}</label>
+                <input type="email" name="email" value={form.email} onChange={handleChange} required />
+              </div>
             </div>
-            <div className="form-field">
-              <label>{f.checkOut}</label>
-              <input type="date" name="checkOut" value={form.checkOut} onChange={handleChange} />
-            </div>
-            <div className="form-field">
-              <label>{f.guests}</label>
-              <input type="number" name="guests" min="1" max="7" value={form.guests} onChange={handleChange} onBlur={handleGuestsBlur} />
-            </div>
-          </div>
 
-          <div className="form-row">
-            <div className="form-field">
-              <label>{f.message}</label>
-              <textarea ref={textareaRef} name="message" rows={4} value={form.message} onChange={handleChange} onFocus={handleTextareaFocus} />
+            <div className="form-row form-row--3">
+              <div className="form-field">
+                <label>{f.checkIn}</label>
+                <input type="date" name="checkIn" value={form.checkIn} onChange={handleChange} />
+              </div>
+              <div className="form-field">
+                <label>{f.checkOut}</label>
+                <input type="date" name="checkOut" value={form.checkOut} onChange={handleChange} />
+              </div>
+              <div className="form-field">
+                <label>{f.guests}</label>
+                <input type="number" name="guests" min="1" max="7" value={form.guests} onChange={handleChange} onBlur={handleGuestsBlur} />
+              </div>
             </div>
-          </div>
 
-          <button type="submit" className="cmodal-submit">{f.submit}</button>
-        </form>
+            <div className="form-row">
+              <div className="form-field">
+                <label>{f.message}</label>
+                <textarea ref={textareaRef} name="message" rows={4} value={form.message} onChange={handleChange} onFocus={handleTextareaFocus} />
+              </div>
+            </div>
+
+            {status === 'error' && (
+              <p className="cmodal-error">{f.errorText}</p>
+            )}
+
+            <button type="submit" className="cmodal-submit" disabled={status === 'sending'}>
+              {status === 'sending' ? f.sending : f.submit}
+            </button>
+          </form>
+        )}
       </div>
     </div>
   )

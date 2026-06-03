@@ -72,6 +72,10 @@ export const translations = {
       guests: 'Guests',
       message: 'Your Message',
       submit: 'Send Message',
+      sending: 'Sending...',
+      successTitle: 'Message sent!',
+      successText: 'Thank you, we will get back to you as soon as possible.',
+      errorText: 'Something went wrong. Please try again.',
     },
   },
   sk: {
@@ -145,6 +149,10 @@ export const translations = {
       guests: 'Počet hostí',
       message: 'Vaša správa',
       submit: 'Odoslať správu',
+      sending: 'Odosielam...',
+      successTitle: 'Správa odoslaná!',
+      successText: 'Ďakujeme, čoskoro vás budeme kontaktovať.',
+      errorText: 'Niečo sa nepodarilo. Skúste to znova.',
     },
   },
 }
