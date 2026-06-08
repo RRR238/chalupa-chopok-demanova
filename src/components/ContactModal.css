@@ -158,6 +158,20 @@
   cursor: not-allowed;
 }
 
+.form-required {
+  color: #f59e0b;
+}
+
+.form-error {
+  font-size: 0.8rem;
+  color: #dc2626;
+  margin-top: -0.2rem;
+}
+
+.input--error {
+  border-color: #dc2626 !important;
+}
+
 .cmodal-error {
   color: #dc2626;
   font-size: 0.9rem;
@@ -203,6 +217,15 @@
   .cmodal-overlay {
     padding: 0;
     align-items: flex-end;
+  }
+
+  .cmodal-overlay--success {
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .cmodal-overlay--success .cmodal-card {
+    border-radius: 12px;
   }
 
   .cmodal-card {

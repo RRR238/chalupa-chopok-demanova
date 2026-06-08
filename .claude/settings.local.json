@@ -9,7 +9,11 @@
       "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\public\\\\accommodation\")",
       "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\src\\\\pages\")",
       "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\public\\\\gallery\")",
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "Bash(ls /mnt/c/Users/richa/Desktop/chalupa-chopok-demanova/dist/assets/)",
+      "Read(//mnt/c/Users/richa/Desktop/chalupa-chopok-demanova/dist/**)",
+      "PowerShell(Get-ChildItem \"c:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\src\" -Recurse -File | Where-Object { $_.LastWriteTime -gt \\(Get-Item \"c:\\\\Users\\\\richa\\\\Desktop\\\\chalupa-chopok-demanova\\\\dist\\\\assets\\\\index-kvycWRuC.js\"\\).LastWriteTime } | Select-Object Name, LastWriteTime)",
+      "Bash(dir src\\\\components)"
     ]
   }
 }

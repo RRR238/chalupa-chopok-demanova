@@ -92,7 +92,16 @@ export default function ContactModal({ onClose }: Props) {
       }
       return
     }
-    setForm(prev => ({ ...prev, [name]: value }))
+    if (name === 'fullName' || name === 'email') {
+      setErrors(prev => ({ ...prev, [name]: undefined }))
+    }
+    setForm(prev => {
+      const updated = { ...prev, [name]: value }
+      if (name === 'checkIn' && prev.checkOut && value >= prev.checkOut) {
+        updated.checkOut = ''
+      }
+      return updated
+    })
   }
 
   const handleGuestsBlur = () => {
@@ -103,6 +112,13 @@ export default function ContactModal({ onClose }: Props) {
   }
 
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [errors, setErrors] = useState<{ fullName?: string; email?: string }>({})
+
+  useEffect(() => {
+    if (status === 'success') {
+      cardRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }, [status])
 
   const handleTextareaFocus = () => {
     setTimeout(() => {
@@ -112,12 +128,19 @@ export default function ContactModal({ onClose }: Props) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    const newErrors: { fullName?: string; email?: string } = {}
+    if (!form.fullName.trim()) newErrors.fullName = f.errorRequired
+    if (!form.email.trim()) newErrors.email = f.errorRequired
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) newErrors.email = f.errorEmail
+    if (Object.keys(newErrors).length > 0) { setErrors(newErrors); return }
     setStatus('sending')
     try {
+      const body = new URLSearchParams()
+      Object.entries(form).forEach(([k, v]) => body.append(k, String(v)))
       const res = await fetch('/send-mail.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
       })
       const data = await res.json()
       setStatus(data.ok ? 'success' : 'error')
@@ -127,12 +150,12 @@ export default function ContactModal({ onClose }: Props) {
   }
 
   return (
-    <div className="cmodal-overlay" ref={overlayRef} onClick={onClose}>
+    <div className={`cmodal-overlay${status === 'success' ? ' cmodal-overlay--success' : ''}`} ref={overlayRef} onClick={onClose}>
       <div className="cmodal-card" ref={cardRef} onClick={e => e.stopPropagation()}>
         <button className="cmodal-close" onClick={onClose} aria-label="Close">✕</button>
 
-        <h2 className="cmodal-heading">{f.heading}</h2>
-        <div className="cmodal-divider" />
+        {status !== 'success' && <h2 className="cmodal-heading">{f.heading}</h2>}
+        {status !== 'success' && <div className="cmodal-divider" />}
 
         {status === 'success' ? (
           <div className="cmodal-success">
@@ -145,8 +168,9 @@ export default function ContactModal({ onClose }: Props) {
 
             <div className="form-row">
               <div className="form-field">
-                <label>{f.fullName}</label>
-                <input type="text" name="fullName" value={form.fullName} onChange={handleChange} required />
+                <label>{f.fullName} <span className="form-required">*</span></label>
+                <input type="text" name="fullName" value={form.fullName} onChange={handleChange} className={errors.fullName ? 'input--error' : ''} />
+                {errors.fullName && <span className="form-error">{errors.fullName}</span>}
               </div>
             </div>
 
@@ -156,8 +180,9 @@ export default function ContactModal({ onClose }: Props) {
                 <input type="tel" name="phone" value={form.phone} onChange={handleChange} />
               </div>
               <div className="form-field">
-                <label>{f.email}</label>
-                <input type="email" name="email" value={form.email} onChange={handleChange} required />
+                <label>{f.email} <span className="form-required">*</span></label>
+                <input type="email" name="email" value={form.email} onChange={handleChange} className={errors.email ? 'input--error' : ''} />
+                {errors.email && <span className="form-error">{errors.email}</span>}
               </div>
             </div>
 
@@ -168,7 +193,7 @@ export default function ContactModal({ onClose }: Props) {
               </div>
               <div className="form-field">
                 <label>{f.checkOut}</label>
-                <input type="date" name="checkOut" value={form.checkOut} onChange={handleChange} />
+                <input type="date" name="checkOut" value={form.checkOut} min={form.checkIn || ''} onChange={handleChange} />
               </div>
               <div className="form-field">
                 <label>{f.guests}</label>

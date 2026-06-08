@@ -17,14 +17,14 @@ export default function Contact() {
             <span className="contact-icon">📞</span>
             <div>
               <span className="contact-label">{t.contact.phone}</span>
-              <span className="contact-value">+421 948 050 720</span>
+              <a className="contact-value contact-value--link" href="tel:+421948050720">+421 948 050 720</a>
             </div>
           </li>
           <li className="contact-item">
             <span className="contact-icon">✉️</span>
             <div>
               <span className="contact-label">{t.contact.email}</span>
-              <span className="contact-value">info@travelun.sk</span>
+              <a className="contact-value contact-value--link" href="mailto:info@travelfun.sk">info@travelfun.sk</a>
             </div>
           </li>
           <li className="contact-item">

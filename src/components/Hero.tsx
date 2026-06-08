@@ -1,17 +1,27 @@
 import { useState, useEffect, useRef } from 'react'
 import './Hero.css'
 
-const IMAGES = [
+const IMAGES_DESKTOP = [
   '/hero/hero1.jpg',
   '/hero/hero2.jpg',
   '/hero/hero3.jpg',
   '/hero/hero4.jpg',
 ]
-const N = IMAGES.length
+const IMAGES_MOBILE = [
+  '/hero/hero1-mobile.jpg',
+  '/hero/hero2-mobile.jpg',
+  '/hero/hero3-mobile.jpg',
+  '/hero/hero4-mobile.jpg',
+]
+const N = IMAGES_DESKTOP.length
 
 export default function Hero() {
   const [current, setCurrent] = useState(0)
   const [ready, setReady] = useState(false)
+  const [images, setImages] = useState<string[]>(() =>
+    window.matchMedia('(max-width: 768px)').matches ? IMAGES_MOBILE : IMAGES_DESKTOP
+  )
+  const imagesRef = useRef(images)
   const [swipePhase, setSwipePhase] = useState<'idle' | 'dragging' | 'snapping'>('idle')
   const [suppressFade, setSuppressFade] = useState(false)
   const touchStartX = useRef<number | null>(null)
@@ -25,6 +35,17 @@ export default function Hero() {
   const prevIdxRef = useRef(0)
   const currentRef = useRef(0)
   const nextIdxRef = useRef(1)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)')
+    const handler = (e: MediaQueryListEvent) => {
+      const next = e.matches ? IMAGES_MOBILE : IMAGES_DESKTOP
+      imagesRef.current = next
+      setImages(next)
+    }
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
+  }, [])
 
   const updateSwipePhase = (p: 'idle' | 'dragging' | 'snapping') => {
     swipePhaseRef.current = p
@@ -48,7 +69,7 @@ export default function Hero() {
   useEffect(() => {
     const img = new window.Image()
     img.onload = () => setReady(true)
-    img.src = IMAGES[0]
+    img.src = imagesRef.current[0]
   }, [])
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -58,7 +79,6 @@ export default function Hero() {
     return () => { if (timerRef.current) clearTimeout(timerRef.current) }
   }, [ready, current])
 
-  // Keep index refs in sync so event handlers always have current values
   const prevIdx = (current + N - 1) % N
   const nextIdx = (current + 1) % N
   prevIdxRef.current = prevIdx
@@ -73,9 +93,9 @@ export default function Hero() {
       el.style.transform = `translate3d(${base + pct}%, 0, 0)`
       el.style.transition = tr
     }
-    apply(IMAGES[prevIdxRef.current], -100)
-    apply(IMAGES[currentRef.current], 0)
-    apply(IMAGES[nextIdxRef.current], 100)
+    apply(imagesRef.current[prevIdxRef.current], -100)
+    apply(imagesRef.current[currentRef.current], 0)
+    apply(imagesRef.current[nextIdxRef.current], 100)
   }
 
   const prev = () => setCurrent(c => (c + N - 1) % N)
@@ -105,10 +125,9 @@ export default function Hero() {
       if (Math.abs(dx) < 18) return
       dragActivated.current = true
       dragOffsetRef.current = 0
-      updateSwipePhase('dragging') // one React render to mount slides
+      updateSwipePhase('dragging')
       return
     }
-    // Direct DOM update — no React re-render
     const pct = Math.max(-100, Math.min(100, dx / window.innerWidth * 100))
     dragOffsetRef.current = pct
     setSlideTransforms(pct, false)
@@ -128,7 +147,7 @@ export default function Hero() {
       const goNext = dx < 0
       const snapTarget = goNext ? -100 : 100
       dragOffsetRef.current = snapTarget
-      updateSwipePhase('snapping') // React render reads dragOffsetRef → CSS transition animates from drag pos
+      updateSwipePhase('snapping')
       setTimeout(() => {
         setSuppressFade(true)
         dragOffsetRef.current = 0
@@ -138,10 +157,8 @@ export default function Hero() {
     } else {
       const currentPct = dragOffsetRef.current
       dragOffsetRef.current = 0
-      // React would skip the transform DOM update (vdom sees basePct+0 → basePct+0, no diff).
-      // Animate directly: pin current drag position, force reflow, then animate to rest.
       setSlideTransforms(currentPct, false)
-      slideRefs.current.get(IMAGES[currentRef.current])?.getBoundingClientRect()
+      slideRefs.current.get(imagesRef.current[currentRef.current])?.getBoundingClientRect()
       setSlideTransforms(0, true)
       setTimeout(() => {
         setSuppressFade(true)
@@ -176,7 +193,7 @@ export default function Hero() {
         onTouchCancel={handleTouchCancel}
       >
         <div className="hero-slides">
-          {IMAGES.map((src, i) => {
+          {images.map((src, i) => {
             if (isSwipeActive) {
               let basePct: number
               if (i === prevIdx) basePct = -100

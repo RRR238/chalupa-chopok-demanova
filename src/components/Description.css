@@ -10,7 +10,7 @@
 }
 
 .description-heading {
-  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
   font-weight: 700;
   color: #1a1a2e;
   line-height: 1.2;
@@ -26,7 +26,7 @@
 }
 
 .description-body {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   line-height: 1.85;
   color: #4b5563;
   margin: 0 0 1.2rem;
@@ -34,6 +34,100 @@
 
 .description-body:last-child {
   margin-bottom: 0;
+}
+
+/* Price banner */
+.price-banner {
+  position: relative;
+  margin-top: 3rem;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 200px;
+  background-image: url('/gallery/3.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+}
+
+.price-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.price-banner-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+}
+
+.price-banner-text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: #fff;
+  flex-wrap: wrap;
+}
+
+.price-banner-label {
+  font-size: 1.1rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.price-banner-price {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #f59e0b;
+  line-height: 1;
+}
+
+.price-banner-night {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.price-banner-btn {
+  background: #f59e0b;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.price-banner-btn:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .price-banner {
+    height: auto;
+    min-height: 160px;
+  }
+
+  .price-banner-content {
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+  }
+
+  .price-banner-text {
+    justify-content: center;
+  }
 }
 
 /* Scroll animations */

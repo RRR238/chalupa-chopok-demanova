@@ -10,6 +10,10 @@ export const translations = {
     },
     description: {
       heading: 'Your Home in Nature',
+      priceBannerLabel: 'Cottage from',
+      priceBannerPrice: '100 €',
+      priceBannerNight: '/ night',
+      priceBannerCta: 'Book now',
       paragraphs: [
         'Accommodation Chalupa Chopok Demanova is located in Liptovský Mikuláš, in a peaceful and nature-surrounded environment. It offers free Wi-Fi, a pleasant garden view, a spacious garden, and barbecue facilities, creating ideal conditions for relaxation as well as spending quality time with family or friends.',
         'This holiday home provides free private parking and is situated in an attractive area where guests can enjoy a variety of activities throughout the year, such as hiking, skiing, and cycling.',
@@ -76,6 +80,8 @@ export const translations = {
       successTitle: 'Message sent!',
       successText: 'Thank you, we will get back to you as soon as possible.',
       errorText: 'Something went wrong. Please try again.',
+      errorRequired: 'This field is required.',
+      errorEmail: 'Enter a valid email address.',
     },
   },
   sk: {
@@ -87,6 +93,10 @@ export const translations = {
     },
     description: {
       heading: 'Váš domov v prírode',
+      priceBannerLabel: 'Chalupa od',
+      priceBannerPrice: '100 €',
+      priceBannerNight: '/ noc',
+      priceBannerCta: 'Rezervovať',
       paragraphs: [
         'Ubytovanie Chalupa Chopok Demänová sa nachádza v Liptovskom Mikuláši v pokojnom prostredí obklopenom prírodou. Svojim hosťom ponúka bezplatné Wi-Fi pripojenie, krásny výhľad do záhrady, priestrannú záhradu a možnosť grilovania, čo vytvára ideálne podmienky na oddych aj trávenie voľného času s rodinou či priateľmi.',
         'Tento dovolenkový dom poskytuje bezplatné súkromné parkovanie a nachádza sa v atraktívnej lokalite, kde sa hostia môžu venovať rôznym aktivitám počas celého roka, ako sú turistika, lyžovanie alebo cyklistika.',
@@ -153,6 +163,8 @@ export const translations = {
       successTitle: 'Správa odoslaná!',
       successText: 'Ďakujeme, čoskoro vás budeme kontaktovať.',
       errorText: 'Niečo sa nepodarilo. Skúste to znova.',
+      errorRequired: 'Toto pole je povinné.',
+      errorEmail: 'Zadajte platný e-mail.',
     },
   },
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { LanguageProvider } from './context/LanguageContext'
 import Navbar from './components/Navbar'
@@ -12,6 +12,12 @@ import './App.css'
 
 function AppContent() {
   const [contactOpen, setContactOpen] = useState(false)
+
+  useEffect(() => {
+    const handler = () => setContactOpen(true)
+    window.addEventListener('open-contact', handler)
+    return () => window.removeEventListener('open-contact', handler)
+  }, [])
 
   return (
     <>

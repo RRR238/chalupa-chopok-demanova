@@ -42,6 +42,20 @@ export default function Description() {
             {para}
           </p>
         ))}
+
+        <div className="price-banner desc-animate" style={{ transitionDelay: `${0.15 + t.description.paragraphs.length * 0.12}s` }}>
+          <div className="price-banner-overlay" />
+          <div className="price-banner-content">
+            <div className="price-banner-text">
+              <span className="price-banner-label">{t.description.priceBannerLabel}</span>
+              <span className="price-banner-price">{t.description.priceBannerPrice}</span>
+              <span className="price-banner-night">{t.description.priceBannerNight}</span>
+            </div>
+            <button className="price-banner-btn" onClick={() => window.dispatchEvent(new CustomEvent('open-contact'))}>
+              {t.description.priceBannerCta} →
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   )

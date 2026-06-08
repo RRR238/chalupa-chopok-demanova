@@ -46,7 +46,7 @@
 .accom-banner-title {
   position: relative;
   z-index: 1;
-  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
   font-weight: 800;
   color: #fff;
   letter-spacing: 0.05em;
@@ -63,7 +63,7 @@
 
 /* Title */
 .accom-title {
-  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
   font-weight: 700;
   color: #1a1a2e;
   line-height: 1.2;
@@ -80,7 +80,7 @@
 }
 
 .accom-intro {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   line-height: 1.85;
   color: #4b5563;
   margin: 0 0 4rem;
@@ -89,7 +89,7 @@
 
 /* Section headings */
 .accom-section-heading {
-  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
   font-weight: 700;
   color: #1a1a2e;
   margin: 0 0 2rem;
@@ -126,14 +126,14 @@
 
 
 .accom-room-name {
-  font-size: 1.7rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: #1a1a2e;
   margin: 0 0 0.6rem;
 }
 
 .accom-room-desc {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   line-height: 1.85;
   color: #4b5563;
   margin: 0;
@@ -164,7 +164,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   color: #374151;
 }
 
@@ -249,13 +249,13 @@
 }
 
 .accom-price-name {
-  font-size: 1.4rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #1a1a2e;
 }
 
 .accom-price-value {
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 800;
   color: #f59e0b;
 }

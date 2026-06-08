@@ -18,13 +18,10 @@ export default function GalleryPage() {
   const rowProgress = useRef<number[]>(Array(totalRows).fill(0))
   const rowTimers = useRef<ReturnType<typeof setTimeout>[]>([])
 
-  // reset state on every mount so re-navigation replays the waterfall
   useEffect(() => {
-    rowProgress.current = Array(totalRows).fill(0)
-    rowTimers.current.forEach(clearTimeout)
-    rowTimers.current = []
-    setReady(false)
-    setUnlockedRows(1)
+    return () => {
+      rowTimers.current.forEach(clearTimeout)
+    }
   }, [])
 
   const handlePrev = () =>
@@ -76,6 +73,10 @@ export default function GalleryPage() {
                     src={src}
                     alt={`Gallery ${i + 1}`}
                     onLoad={e => handleLoad(e, row)}
+                    onError={() => {
+                      rowProgress.current[row]++
+                      if (rowProgress.current[row] >= getRowSize(row)) unlockNext(row)
+                    }}
                   />
                 )}
                 <div className="gallery-item-overlay">
